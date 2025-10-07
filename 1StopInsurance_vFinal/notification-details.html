@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายละเอียดการแจ้งเตือน | 1StopInsurance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #f9fafb;
+    }
+    .content-box {
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      padding: 24px;
+    }
+    .content-box p {
+      line-height: 1.75;
+    }
+    .link-btn {
+      color: #2563eb;
+      font-weight: 600;
+    }
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body class="font-sans text-gray-800 flex flex-col min-h-screen">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow-md py-3 px-10 flex justify-between items-center sticky top-0 z-20">
+    <!-- Logo -->
+    <a href="home-user.html" class="flex items-center space-x-2">
+      <img src="fotos/Logo.png" alt="logo" class="h-9">
+      <span class="text-lg font-bold text-blue-900">1StopInsurance</span>
+    </a>
+
+    <!-- Menu -->
+    <nav class="hidden md:flex space-x-6 text-gray-700 font-medium">
+      <a href="#" class="hover:text-blue-700">ต่อ พ.ร.บ.</a>
+      <a href="car-insurance.html" class="hover:text-blue-700">ประกันรถยนต์</a>
+      <a href="#" class="hover:text-blue-700">ประกันสุขภาพ</a>
+    </nav>
+
+    <!-- Bell & Profile -->
+    <div class="flex items-center space-x-5">
+      <button onclick="window.location.href='notifications.html'" class="relative">
+        <img src="fotos/bell.png" alt="bell" class="h-5 w-5 hover:scale-110 transition">
+        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full px-1">3</span>
+      </button>
+
+      <div id="profile-section" class="flex items-center space-x-2 cursor-pointer hover:opacity-80 transition"
+           onclick="window.location.href='profile.html'">
+        <img src="fotos/profile.png" alt="profile" class="h-9 w-9 rounded-full border border-gray-300">
+        <span id="profile-name" class="font-semibold text-blue-900">เอ็มมิก้า</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-4xl mx-auto w-full px-4 mt-10 mb-12">
+
+    <button onclick="window.location.href='notifications.html'" class="text-red-600 hover:underline text-sm mb-4">
+      ← ย้อนกลับ
+    </button>
+
+    <div class="content-box">
+      <h1 class="text-lg font-bold text-gray-800 mb-2">
+        เรื่อง: กรมธรรม์รถยนต์ของคุณจะหมดอายุในอีก <span class="text-red-600">7 วัน</span> กรุณาตรวจสอบและต่ออายุทันที
+      </h1>
+
+      <hr class="my-4 border-gray-200">
+
+      <p class="text-gray-700">
+        เรียนคุณเอ็มมิก้า,<br><br>
+        กรมธรรม์ประกันภัยรถยนต์ของคุณ (เลขที่กรมธรรม์: <b>ABC123456789</b>)
+        จะหมดอายุในวันที่ <b>15 สิงหาคม 2568</b> เพื่อคงความคุ้มครองต่อเนื่อง กรุณาต่ออายุก่อนวันที่ <b>14 สิงหาคม 2568</b><br><br>
+        👉 กดที่ลิงก์เพื่อต่อประกันทันที: 
+        <a href="https://scdfdsf231" target="_blank" class="link-btn">https://scdfdsf231</a><br><br>
+        หากคุณมีคำถามเพิ่มเติม ทีมงานของเราพร้อมให้บริการเสมอค่ะ<br><br>
+        ขอบคุณที่ไว้วางใจเรา,<br>
+        ทีมงาน <b>1StopInsurance</b>
+      </p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-sm mt-auto">
+    <div class="max-w-6xl mx-auto px-6 py-6 grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left">
+      <div>
+        <p class="font-bold">1StopInsurance</p>
+        <p>วันสต๊อปอินชัวรันส์</p>
+      </div>
+      <div>
+        <p>123 ถนน... แขวง...</p>
+        <p>เขต... กรุงเทพฯ 10220</p>
+      </div>
+      <div>
+        <p>โทร xxx-xxx-xxxx</p>
+        <p>อีเมล xxx@bumail.net</p>
+      </div>
+      <div>
+        <a href="#" class="hover:underline">สนใจเป็นตัวแทนจำหน่ายประกัน คลิก</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
