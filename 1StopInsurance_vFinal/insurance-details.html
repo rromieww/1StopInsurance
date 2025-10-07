@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายละเอียดประกัน | 1StopInsurance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col min-h-screen font-sans text-gray-800 bg-blue-200">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center px-8 py-4 bg-white shadow-sm">
+    <!-- Logo -->
+    <a href="home-user.html" class="flex items-center space-x-2">
+      <img src="fotos/Logo.png" alt="logo" class="h-10">
+      <span class="text-xl font-bold text-blue-900">1StopInsurance</span>
+    </a>
+
+    <!-- Navbar -->
+    <nav class="hidden md:flex space-x-6 text-gray-700 font-medium">
+      <a href="#" class="hover:text-blue-700">ต่อ พ.ร.บ.</a>
+      <a href="car-insurance.html" class="hover:text-blue-700">ประกันรถยนต์</a>
+      <a href="#" class="hover:text-blue-700">ประกันสุขภาพ</a>
+      <a href="#" class="hover:text-blue-700">เกี่ยวกับเรา</a>
+      <a href="#" class="hover:text-blue-700">ติดต่อเรา</a>
+      <a href="#" class="hover:text-blue-700">โปรโมชั่น</a>
+    </nav>
+
+    <!-- Profile Section -->
+    <div id="profile-section" class="flex items-center space-x-6">
+      <div class="flex items-center space-x-2">
+        <img src="fotos/profile.png" alt="profile" class="h-9 w-9 rounded-full border border-gray-300">
+        <span id="profile-name" class="font-semibold text-blue-900"></span>
+      </div>
+      <button class="relative">
+        <img src="fotos/bell.png" alt="notifications" class="h-6 w-6">
+        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full px-1">4</span>
+      </button>
+      <button onclick="handleLogout()" 
+              class="border border-red-500 text-red-500 px-4 py-1 rounded-full font-semibold hover:bg-red-500 hover:text-white transition">
+        ออกจากระบบ
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-grow py-10 px-6">
+
+
+    <!-- Title -->
+    <h1 class="text-center text-2xl font-bold text-blue-900 mb-8">
+      ใบเสนอราคาสำหรับบริษัทวิริยะประกันภัยรถยนต์
+    </h1>
+
+    <!-- Detail Card -->
+    <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-8 border border-blue-900">
+      <!-- Logo + Company -->
+      <div class="flex items-center space-x-4 mb-6">
+        <img src="fotos/Insur5.png" alt="วิริยะ" class="h-16 w-16 rounded-lg">
+        <h2 class="text-lg font-bold text-blue-900">วิริยะประกันภัย</h2>
+      </div>
+
+      <!-- ความคุ้มครองรถยนต์ -->
+      <h3 class="font-bold text-blue-900 mb-2">ความคุ้มครองรถยนต์</h3>
+      <ul class="text-gray-700 mb-4 space-y-1">
+        <li>รถยนต์เสียหายต่อครั้ง: <span class="font-semibold">410,000</span></li>
+        <li>ค่าเสียหายส่วนแรกต่อครั้ง: <span class="font-semibold">0</span></li>
+        <li>รถสูญหาย/ไฟไหม้: <span class="font-semibold">410,000</span></li>
+      </ul>
+
+      <!-- ความรับผิดชอบต่อบุคคลภายนอก -->
+      <h3 class="font-bold text-blue-900 mb-2">ความรับผิดชอบต่อบุคคลภายนอก</h3>
+      <ul class="text-gray-700 mb-4 space-y-1">
+        <li>ชีวิตบุคคลภายนอกต่อคน: <span class="font-semibold">500,000</span></li>
+        <li>ชีวิตบุคคลภายนอกต่อครั้ง: <span class="font-semibold">10,000,000</span></li>
+        <li>ทรัพย์สินบุคคลภายนอก: <span class="font-semibold">5,000,000</span></li>
+      </ul>
+
+      <!-- เบี้ยประกัน -->
+      <p class="text-lg font-bold text-blue-900 mt-4">
+        ค่าเบี้ยประกันรวม: 19,500.00 บาท
+      </p>
+
+      <!-- Input + CTA -->
+      <div class="mt-6">
+        <label for="plate" class="block font-semibold mb-2">เลขทะเบียนรถ</label>
+        <input type="text" id="plate" placeholder="เลขทะเบียน (ไม่จำเป็นต้องใส่)" 
+               class="w-full border rounded-md px-4 py-2 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <a href="upload-documents.html" 
+               class="block w-full bg-blue-600 text-white py-3 rounded-md font-bold text-center hover:bg-blue-700 transition">
+              สนใจซื้อประกัน
+        </a>
+            
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-sm relative w-full mt-12">
+    <div class="max-w-6xl mx-auto px-6 py-6 grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left">
+      <div>
+        <p class="font-bold">1StopInsurance</p>
+        <p>วันสต๊อปอินชัวรันส์</p>
+      </div>
+      <div>
+        <p>123 ถนน... แขวง...</p>
+        <p>เขต... กรุงเทพฯ 10220</p>
+      </div>
+      <div>
+        <p>โทร xxx-xxx-xxxx</p>
+        <p>อีเมล xxx@bumail.net</p>
+      </div>
+      <div>
+        <a href="#" class="hover:underline">สนใจเป็นตัวแทนจำหน่ายประกัน คลิก</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>จัดการตัวแทน | 1StopInsurance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html,body{margin:0;height:100%;overflow-y:auto;background:#f0f6ff;}
+    .tab-active{background:#1d4ed8;color:white;}
+  </style>
+</head>
+<body class="font-sans flex flex-col min-h-screen text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow flex justify-between items-center px-10 py-4 sticky top-0 z-20">
+    <div class="flex items-center space-x-2">
+      <a href="adminPage.html" class="flex items-center space-x-2">
+        <img src="fotos/Logo.png" class="h-10">
+        <span class="text-xl font-bold text-[#1d4ed8]">1StopInsurance</span>
+      </a>
+    </div>
+    <nav class="hidden md:flex space-x-6 text-gray-700 font-medium">
+      <a href="adminPage.html" class="hover:text-blue-700">แดชบอร์ด</a>
+      <a href="manage-agent.html" class="text-blue-700 font-semibold">จัดการตัวแทน</a>
+      <a href="manage-insurance.html" class="hover:text-blue-700">จัดการประกัน</a>
+      <a href="manage-promotion.html" class="hover:text-blue-700">จัดการโปรโมชัน</a>
+      <a href="manage-customer.html" class="hover:text-blue-700">จัดการลูกค้า</a>
+    </nav>
+    </nav>
+    <div class="flex items-center space-x-4">
+      <img src="fotos/bell.png" class="h-5 w-5">
+      <button onclick="window.location.href='login.html'"
+        class="text-sm border border-gray-300 px-4 py-1 rounded-full hover:bg-gray-100">
+        ออกจากระบบ
+      </button>
+      <div class="border border-[#1d4ed8] px-4 py-1 rounded-full text-[#1d4ed8] font-semibold">Admin</div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-grow p-6 max-w-6xl mx-auto">
+    <h1 class="text-2xl font-bold text-blue-900 text-center mb-6">จัดการตัวแทน</h1>
+
+    <!-- Search -->
+    <input type="text" id="searchInput" placeholder="ค้นหา..."
+      class="w-full border border-gray-300 rounded-md p-2 mb-4">
+
+    <!-- Tabs -->
+    <div class="flex space-x-2 mb-4">
+      <button id="tab-agents" class="px-4 py-2 rounded-md tab-active" onclick="showTab('agents')">ข้อมูลตัวแทน</button>
+      <button id="tab-requests" class="px-4 py-2 rounded-md bg-white hover:bg-blue-100" onclick="showTab('requests')">คำขอสมัครตัวแทน</button>
+    </div>
+
+    <!-- ตารางข้อมูลตัวแทน -->
+    <div id="agents-tab">
+      <table class="w-full bg-white shadow rounded-lg overflow-hidden text-sm">
+        <thead class="bg-blue-900 text-white">
+          <tr>
+            <th class="py-2 px-4">ชื่อ-นามสกุล</th>
+            <th class="py-2 px-4">เลขตัวแทน</th>
+            <th class="py-2 px-4">เลขบัตรประชาชน</th>
+            <th class="py-2 px-4">วันหมดอายุบัตร</th>
+            <th class="py-2 px-4">ที่อยู่</th>
+            <th class="py-2 px-4">จัดการ</th>
+          </tr>
+        </thead>
+        <tbody id="agentTable" class="text-center"></tbody>
+      </table>
+
+      <!-- ปุ่มเพิ่มข้อมูล -->
+      <div class="text-right mt-4">
+        <button onclick="window.location.href='agent-form.html?action=add'" 
+          class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800">
+          + เพิ่มตัวแทน
+        </button>
+      </div>
+    </div>
+
+    <!-- ตารางคำขอสมัคร -->
+    <div id="requests-tab" class="hidden">
+      <table class="w-full bg-white shadow rounded-lg overflow-hidden text-sm">
+        <thead class="bg-blue-900 text-white">
+          <tr>
+            <th class="py-2 px-4">ชื่อ-นามสกุล</th>
+            <th class="py-2 px-4">เลขตัวแทน</th>
+            <th class="py-2 px-4">เลขบัตรประชาชน</th>
+            <th class="py-2 px-4">วันหมดอายุบัตร</th>
+            <th class="py-2 px-4">ที่อยู่</th>
+            <th class="py-2 px-4">อนุมัติ</th>
+          </tr>
+        </thead>
+        <tbody id="requestTable" class="text-center"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-sm mt-6">
+    <div class="max-w-6xl mx-auto px-6 py-4 grid grid-cols-1 md:grid-cols-4 gap-4 text-center md:text-left">
+      <div>
+        <p class="font-bold">1StopInsurance</p>
+        <p>วันสต๊อปอินชัวรันส์</p>
+      </div>
+      <div>
+        <p>123 ถนน... แขวง...</p>
+        <p>เขต... กรุงเทพฯ 10220</p>
+      </div>
+      <div>
+        <p>โทร xxx-xxx-xxxx</p>
+        <p>อีเมล xxx@bumail.net</p>
+      </div>
+      <div>
+        <a href="#" class="hover:underline">สนใจเป็นตัวแทนจำหน่ายประกัน คลิก</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const agents = [
+      {name:"นาย สมชาย สมหญิง",agentId:"001960",idCard:"1234567890",expire:"2026-06-02",address:"12/345 ม.2 อ.ธัญบุรี จ.ปทุมธานี 12130"}
+    ];
+
+    function renderAgents(){
+      const tbody=document.getElementById("agentTable");
+      tbody.innerHTML="";
+      agents.forEach((a,i)=>{
+        tbody.innerHTML+=`
+        <tr>
+          <td>${a.name}</td>
+          <td>${a.agentId}</td>
+          <td>${a.idCard}</td>
+          <td>${a.expire}</td>
+          <td>${a.address}</td>
+          <td>
+            <button class='text-blue-600' onclick="editAgent(${i})">✏️</button>
+            <button class='text-red-600' onclick='deleteAgent(${i})'>🗑️</button>
+          </td>
+        </tr>`;
+      });
+    }
+    renderAgents();
+
+    function showTab(tab){
+      document.getElementById("agents-tab").classList.toggle("hidden",tab!=="agents");
+      document.getElementById("requests-tab").classList.toggle("hidden",tab!=="requests");
+      document.getElementById("tab-agents").classList.toggle("tab-active",tab==="agents");
+      document.getElementById("tab-requests").classList.toggle("tab-active",tab==="requests");
+    }
+
+    function editAgent(i){
+      const agent = agents[i];
+      const query = new URLSearchParams(agent).toString();
+      window.location.href = "agent-form.html?action=edit&" + query;
+    }
+
+    function deleteAgent(i){
+      if(confirm("ลบข้อมูลตัวแทนนี้?")){
+        agents.splice(i,1);
+        renderAgents();
+      }
+    }
+  </script>
+</body>
+</html>

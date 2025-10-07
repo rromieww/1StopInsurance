@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เพิ่ม/แก้ไขลูกค้า | Agent Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body { margin: 0; background-color: #f0f6ff; }
+  </style>
+</head>
+
+<body class="font-sans text-gray-800 flex flex-col min-h-screen">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow flex justify-between items-center px-10 py-4 sticky top-0 z-20">
+    <div class="flex items-center space-x-2 cursor-pointer" onclick="window.location.href='agentPage.html'">
+      <img src="fotos/Logo.png" alt="logo" class="h-10">
+      <span class="text-xl font-bold text-[#1d4ed8]">1StopInsurance</span>
+    </div>
+
+    <nav class="hidden md:flex space-x-6 text-gray-700 font-medium">
+      <a href="agentPage.html" class="hover:text-blue-700">แดชบอร์ด</a>
+      <a href="agent-manage-customer.html" class="text-blue-800 font-semibold">จัดการลูกค้า</a>
+    </nav>
+
+    <div class="flex items-center space-x-4">
+      <img src="fotos/bell.png" alt="bell" class="h-5 w-5">
+      <button onclick="window.location.href='login.html'"
+        class="text-sm text-gray-600 border border-gray-300 px-4 py-1 rounded-full hover:bg-gray-100">
+        ออกจากระบบ
+      </button>
+      <div class="flex items-center space-x-2 border border-[#1d4ed8] px-4 py-1 rounded-full text-[#1d4ed8] font-semibold">
+        <span>Agent</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-grow max-w-3xl mx-auto bg-white shadow rounded-xl mt-10 p-8">
+    <h1 id="formTitle" class="text-2xl font-bold text-blue-900 text-center mb-6">เพิ่มลูกค้าใหม่</h1>
+
+    <form id="customerForm" class="space-y-5">
+      <div>
+        <label class="block font-semibold mb-1">ชื่อ - นามสกุล</label>
+        <input type="text" id="name" class="w-full border border-gray-300 rounded-md p-2">
+      </div>
+      <div>
+        <label class="block font-semibold mb-1">ประเภทประกัน</label>
+        <select id="type" class="w-full border border-gray-300 rounded-md p-2">
+          <option>รถยนต์ ชั้น 1</option>
+          <option>สุขภาพ</option>
+          <option>ชีวิต</option>
+        </select>
+      </div>
+      <div>
+        <label class="block font-semibold mb-1">บริษัทประกัน</label>
+        <select id="company" class="w-full border border-gray-300 rounded-md p-2">
+          <option>วิริยะ</option>
+          <option>ธนชาต</option>
+          <option>เมืองไทย</option>
+        </select>
+      </div>
+      <div>
+        <label class="block font-semibold mb-1">เลขกรมธรรม์</label>
+        <input type="text" id="policy" class="w-full border border-gray-300 rounded-md p-2">
+      </div>
+      <div>
+        <label class="block font-semibold mb-1">สถานะ</label>
+        <select id="status" class="w-full border border-gray-300 rounded-md p-2">
+          <option>คุ้มครอง</option>
+          <option>หมดอายุ</option>
+          <option>กำลังดำเนินการ</option>
+        </select>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="bg-blue-700 text-white px-6 py-2 rounded-md hover:bg-blue-800 transition">บันทึก</button>
+        <a href="agent-manage-customer.html" class="ml-4 text-red-600 hover:underline">ยกเลิก</a>
+      </div>
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-sm mt-10">
+    <div class="max-w-6xl mx-auto px-6 py-4 grid grid-cols-1 md:grid-cols-4 gap-4 text-center md:text-left">
+      <div><p class="font-bold">1StopInsurance</p><p>วันสต๊อปอินชัวรันส์</p></div>
+      <div><p>123 ถนน... แขวง...</p><p>เขต... กรุงเทพฯ 10220</p></div>
+      <div><p>โทร xxx-xxx-xxxx</p><p>อีเมล xxx@bumail.net</p></div>
+      <div><a href="#" class="hover:underline">สนใจเป็นตัวแทนจำหน่ายประกัน คลิก</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // อ่านพารามิเตอร์จาก URL
+    const params = new URLSearchParams(window.location.search);
+    const action = params.get("action");
+    if (action === "edit") {
+      document.getElementById("formTitle").innerText = "แก้ไขข้อมูลลูกค้า";
+      document.getElementById("name").value = params.get("name") || "";
+      document.getElementById("type").value = params.get("type") || "";
+      document.getElementById("company").value = params.get("company") || "";
+      document.getElementById("policy").value = params.get("policy") || "";
+      document.getElementById("status").value = params.get("status") || "";
+    }
+
+    document.getElementById("customerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("บันทึกข้อมูลลูกค้าเรียบร้อยแล้ว!");
+      window.location.href = "agent-manage-customer.html";
+    });
+  </script>
+</body>
+</html>

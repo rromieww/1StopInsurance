@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดต่อเจ้าหน้าที่ | 1StopInsurance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col min-h-screen font-sans text-gray-800 bg-blue-200">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center px-8 py-4 bg-white shadow-sm">
+    <a href="home-user.html" class="flex items-center space-x-2">
+      <img src="fotos/Logo.png" alt="logo" class="h-10">
+      <span class="text-xl font-bold text-blue-900">1StopInsurance</span>
+    </a>
+
+    <nav class="hidden md:flex space-x-6 text-gray-700 font-medium">
+      <a href="#" class="hover:text-blue-700">ต่อ พ.ร.บ.</a>
+      <a href="car-insurance.html" class="hover:text-blue-700">ประกันรถยนต์</a>
+      <a href="#" class="hover:text-blue-700">ประกันสุขภาพ</a>
+      <a href="#" class="hover:text-blue-700">เกี่ยวกับเรา</a>
+      <a href="#" class="hover:text-blue-700">ติดต่อเรา</a>
+      <a href="#" class="hover:text-blue-700">โปรโมชั่น</a>
+    </nav>
+
+    <div id="profile-section" class="flex items-center space-x-6">
+      <div class="flex items-center space-x-2">
+        <img src="fotos/profile.png" alt="profile" class="h-9 w-9 rounded-full border border-gray-300">
+        <span id="profile-name" class="font-semibold text-blue-900"></span>
+      </div>
+      <button class="relative">
+        <img src="fotos/bell.png" alt="notifications" class="h-6 w-6">
+        <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full px-1">4</span>
+      </button>
+      <button onclick="handleLogout()" 
+              class="border border-red-500 text-red-500 px-4 py-1 rounded-full font-semibold hover:bg-red-500 hover:text-white transition">
+        ออกจากระบบ
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-grow py-10 px-6">
+    <a href="upload-documents.html" class="text-red-500 font-semibold hover:underline">← ย้อนกลับ</a>
+
+    <div class="max-w-xl mx-auto bg-white rounded-xl shadow-lg p-8 border border-blue-900 text-center">
+      <img src="fotos\agent.png" alt="agent" class="mx-auto h-24 mb-6">
+
+      <h1 class="text-xl font-bold text-blue-900 mb-4">เอกสารอัปโหลดเรียบร้อย</h1>
+      <p class="text-gray-700">รอการยืนยันเอกสารจากตัวแทน</p>
+
+      <div class="mt-6 space-y-2">
+        <p id="agent-name" class="text-lg font-semibold">ชื่อ-นามสกุล ตัวแทน</p>
+        <p id="agent-code" class="text-gray-700">เลขตัวแทนประกัน : ---------</p>
+      </div>
+
+      <!-- ปุ่มติดต่อผ่าน LINE -->
+      <div class="mt-8">
+        <a id="line-contact" href="#" target="_blank"
+           class="inline-block bg-green-500 text-white px-6 py-3 rounded-full font-bold hover:bg-green-600 transition">
+          ติดต่อผ่าน LINE
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-sm relative w-full mt-12">
+    <div class="max-w-6xl mx-auto px-6 py-6 grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left">
+      <div>
+        <p class="font-bold">1StopInsurance</p>
+        <p>วันสต๊อปอินชัวรันส์</p>
+      </div>
+      <div>
+        <p>123 ถนน... แขวง...</p>
+        <p>เขต... กรุงเทพฯ 10220</p>
+      </div>
+      <div>
+        <p>โทร xxx-xxx-xxxx</p>
+        <p>อีเมล xxx@bumail.net</p>
+      </div>
+      <div>
+        <a href="#" class="hover:underline">สนใจเป็นตัวแทนจำหน่ายประกัน คลิก</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script ดึงจาก DB -->
+  <script>
+    // ตัวอย่าง: agent info mock data (ภายหลังจะดึงจาก MongoDB ผ่าน API)
+    const agentData = {
+      name: "นาย สมชาย สมหญิง",
+      code: "AGT123456789",
+      line: "https://line.me/R/ti/p/~1StopIns"
+    };
+
+    // inject ลงหน้า
+    document.getElementById("agent-name").innerText = agentData.name;
+    document.getElementById("agent-code").innerText = "เลขตัวแทนประกัน : " + agentData.code;
+    document.getElementById("line-contact").href = agentData.line;
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

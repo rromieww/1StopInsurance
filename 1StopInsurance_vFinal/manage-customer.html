@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>จัดการลูกค้า | 1StopInsurance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body {
+      margin: 0;
+      background-color: #f3f8ff;
+    }
+    tr:hover { background-color: #eef6ff; transition: 0.2s; }
+    button { transition: 0.2s; }
+  </style>
+</head>
+
+<body class="flex flex-col min-h-screen font-sans text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow flex justify-between items-center px-10 py-4 sticky top-0 z-20">
+    <a href="adminPage.html" class="flex items-center space-x-2">
+      <img src="fotos/Logo.png" alt="logo" class="h-10">
+      <span class="text-xl font-bold text-blue-900">1StopInsurance</span>
+    </a>
+    <nav class="hidden md:flex space-x-6 text-gray-700 font-medium">
+      <a href="adminPage.html" class="hover:text-blue-700">แดชบอร์ด</a>
+      <a href="manage-agent.html" class="hover:text-blue-700">จัดการตัวแทน</a>
+      <a href="manage-insurance.html" class="hover:text-blue-700">จัดการประกัน</a>
+      <a href="manage-promotion.html" class="hover:text-blue-700">จัดการโปรโมชัน</a>
+      <a href="manage-customer.html" class="text-blue-800 font-semibold">จัดการลูกค้า</a>
+    </nav>
+    </nav>
+    <div class="flex items-center space-x-4">
+      <img src="fotos/bell.png" class="h-5 w-5">
+      <button onclick="window.location.href='login.html'"
+        class="text-sm border border-gray-300 px-4 py-1 rounded-full hover:bg-gray-100">
+        ออกจากระบบ
+      </button>
+      <div class="border border-[#1d4ed8] px-4 py-1 rounded-full text-[#1d4ed8] font-semibold">Admin</div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-6xl mx-auto bg-white shadow rounded-xl mt-10 p-8">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold text-blue-900">จัดการลูกค้า</h1>
+      <button onclick="window.location.href='customer-form.html?action=add'" 
+        class="bg-blue-700 text-white px-4 py-2 rounded-full hover:bg-blue-800 transition">
+        + เพิ่มลูกค้า
+      </button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="flex justify-center mb-6">
+      <input type="text" id="searchInput" 
+        class="w-full md:w-1/2 border border-gray-300 rounded-full px-4 py-2 shadow-sm focus:ring focus:ring-blue-200" 
+        placeholder="🔍 ค้นหาชื่อลูกค้า / เลขกรมธรรม์..." 
+        onkeyup="searchCustomer()">
+    </div>
+
+    <!-- Customer Table -->
+    <div class="overflow-x-auto">
+      <table class="min-w-full border border-gray-200 rounded-xl text-sm">
+        <thead class="bg-blue-900 text-white">
+          <tr>
+            <th class="px-4 py-2 text-left">ชื่อ - นามสกุล</th>
+            <th class="px-4 py-2 text-left">ประเภทประกัน</th>
+            <th class="px-4 py-2 text-left">บริษัทประกัน</th>
+            <th class="px-4 py-2 text-left">เลขกรมธรรม์</th>
+            <th class="px-4 py-2 text-left">วันที่เริ่มต้น</th>
+            <th class="px-4 py-2 text-left">วันที่สิ้นสุด</th>
+            <th class="px-4 py-2 text-left">สถานะ</th>
+            <th class="px-4 py-2 text-left">เอกสาร</th>
+            <th class="px-4 py-2 text-left">ตั้งค่า</th>
+          </tr>
+        </thead>
+        <tbody id="customerTable" class="bg-white">
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-sm mt-10">
+    <div class="max-w-6xl mx-auto px-6 py-4 grid grid-cols-1 md:grid-cols-4 gap-4 text-center md:text-left">
+      <div><p class="font-bold">1StopInsurance</p><p>วันสต๊อปอินชัวรันส์</p></div>
+      <div><p>123 ถนน... แขวง...</p><p>เขต... กรุงเทพฯ 10220</p></div>
+      <div><p>โทร xxx-xxx-xxxx</p><p>อีเมล xxx@bumail.net</p></div>
+      <div><a href="#" class="hover:underline">สนใจเป็นตัวแทนจำหน่ายประกัน คลิก</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // 🔹 ตัวอย่างข้อมูลจำลอง
+    const customers = [
+      { name: "นาย พลอ สุภาพ", type: "รถยนต์ ชั้น 1", company: "วิริยะประกันภัย", policy: "0123-49BAS01", start: "2025-02-06", end: "2026-02-06", status: "คุ้มครอง" },
+      { name: "นาง สวยสุด ใจดี", type: "สุขภาพ", company: "ธนชาตประกันภัย", policy: "0456-88THAI", start: "2024-03-01", end: "2025-03-01", status: "หมดอายุ" },
+      { name: "นาย นัท ตัวแทน", type: "ชีวิต", company: "เมืองไทยประกันภัย", policy: "0977-11LIFE", start: "2024-08-10", end: "2025-08-10", status: "ยกเลิก" }
+    ];
+
+    function renderTable(data) {
+      const tbody = document.getElementById("customerTable");
+      tbody.innerHTML = "";
+      data.forEach((c, i) => {
+        tbody.innerHTML += `
+          <tr class="border-t">
+            <td class="px-4 py-2">${c.name}</td>
+            <td class="px-4 py-2">${c.type}</td>
+            <td class="px-4 py-2">${c.company}</td>
+            <td class="px-4 py-2">${c.policy}</td>
+            <td class="px-4 py-2">${c.start}</td>
+            <td class="px-4 py-2">${c.end}</td>
+            <td class="px-4 py-2">
+              <span class="px-3 py-1 rounded-full text-white text-xs ${
+                c.status === "คุ้มครอง" ? "bg-green-600" : 
+                c.status === "หมดอายุ" ? "bg-yellow-500" : "bg-red-500"
+              }">${c.status}</span>
+            </td>
+            <td class="px-4 py-2 text-center">
+              <button class="text-gray-600 hover:text-blue-700" onclick="viewDocuments(${i})">📄</button>
+            </td>
+            <td class="px-4 py-2 text-center">
+              <button class="text-blue-600 hover:text-blue-800" onclick="editCustomer(${i})">✏️</button>
+              <button class="text-red-600 ml-2 hover:text-red-800" onclick="deleteCustomer(${i})">🗑️</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function editCustomer(i){
+      const c = customers[i];
+      const query = new URLSearchParams(c).toString();
+      window.location.href = "customer-form.html?action=edit&" + query;
+    }
+
+    function viewDocuments(i){
+      const c = customers[i];
+      const query = new URLSearchParams({name:c.name, policy:c.policy}).toString();
+      window.location.href = "customer-documents.html?" + query;
+    }
+
+    function deleteCustomer(i){
+      if(confirm("ต้องการลบข้อมูลลูกค้านี้หรือไม่?")){
+        customers.splice(i,1);
+        renderTable(customers);
+      }
+    }
+
+    function searchCustomer(){
+      const keyword = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = customers.filter(c => 
+        c.name.toLowerCase().includes(keyword) ||
+        c.policy.toLowerCase().includes(keyword)
+      );
+      renderTable(filtered);
+    }
+
+    renderTable(customers);
+  </script>
+</body>
+</html>

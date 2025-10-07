@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>จัดการโปรโมชั่น | 1StopInsurance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html,body{margin:0;height:100%;background:#f3f8ff;}
+    .btn-filter{border:1px solid #cbd5e1;padding:5px 12px;border-radius:20px;background:white;transition:0.2s;}
+    .btn-filter:hover{background:#e0ecff;}
+    .btn-active{background:#2563eb;color:white;border-color:#2563eb;}
+    th{background:#1e3a8a;color:white;}
+    td,th{padding:10px;}
+  </style>
+</head>
+
+<body class="font-sans flex flex-col min-h-screen text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow flex justify-between items-center px-10 py-4 sticky top-0 z-20">
+    <a href="adminPage.html" class="flex items-center space-x-2">
+      <img src="fotos/Logo.png" class="h-10">
+      <span class="text-xl font-bold text-[#1d4ed8]">1StopInsurance</span>
+    </a>
+    <nav class="hidden md:flex space-x-6 text-gray-700 font-medium">
+      <a href="adminPage.html" class="hover:text-blue-700">แดชบอร์ด</a>
+      <a href="manage-agent.html" class="hover:text-blue-700">จัดการตัวแทน</a>
+      <a href="manage-insurance.html" class="hover:text-blue-700">จัดการประกัน</a>
+      <a href="manage-promotion.html" class="text-blue-700 font-semibold">จัดการโปรโมชัน</a>
+      <a href="manage-customer.html" class="hover:text-blue-700">จัดการลูกค้า</a>
+    </nav>
+    <div class="flex items-center space-x-4">
+      <img src="fotos/bell.png" class="h-5 w-5">
+      <button onclick="window.location.href='login.html'" class="text-sm border border-gray-300 px-4 py-1 rounded-full hover:bg-gray-100">
+        ออกจากระบบ
+      </button>
+      <div class="border border-[#1d4ed8] px-4 py-1 rounded-full text-[#1d4ed8] font-semibold">Admin</div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-grow p-6 max-w-6xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h1 class="text-2xl font-bold text-blue-900">จัดการโปรโมชั่น</h1>
+      <button onclick="window.location.href='promotion-form.html?action=add'"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-full shadow">
+        + เพิ่มข้อมูล
+      </button>
+    </div>
+
+    <!-- Search -->
+    <div class="relative mb-6">
+      <input id="searchInput" type="text" placeholder="🔍  ค้นหาชื่อโปรโมชั่น..."
+        class="w-full border border-gray-300 rounded-full px-5 py-2 focus:ring-2 focus:ring-blue-400 outline-none shadow-sm">
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-blue-50 p-4 rounded-lg shadow-sm mb-6">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-semibold text-gray-700">ประเภทประกัน:</span>
+        <button class="btn-filter btn-active">ทั้งหมด</button>
+        <button class="btn-filter">รถยนต์</button>
+        <button class="btn-filter">สุขภาพ</button>
+
+        <span class="ml-4 font-semibold text-gray-700">บริษัท:</span>
+        <button class="btn-filter btn-active">ทั้งหมด</button>
+        <button class="btn-filter">วิริยะ</button>
+        <button class="btn-filter">ธนชาต</button>
+
+        <span class="ml-4 font-semibold text-gray-700">สถานะ:</span>
+        <button class="btn-filter btn-active">ทั้งหมด</button>
+        <button class="btn-filter">เปิดใช้งาน</button>
+        <button class="btn-filter">ปิดใช้งาน</button>
+
+        <span class="ml-4 font-semibold text-gray-700">วันที่:</span>
+        <input type="date" class="border border-gray-300 rounded-md p-1 text-sm">
+        <span>-</span>
+        <input type="date" class="border border-gray-300 rounded-md p-1 text-sm">
+
+        <button class="ml-3 bg-gray-600 text-white px-3 py-1 rounded hover:bg-gray-700 text-sm">ล้างทั้งหมด</button>
+      </div>
+    </div>
+
+    <!-- ตาราง -->
+    <div class="overflow-x-auto">
+      <table class="w-full bg-white rounded-lg shadow text-sm">
+        <thead>
+          <tr>
+            <th class="text-left rounded-tl-lg">ชื่อโปรโมชั่น</th>
+            <th>ประเภทประกัน</th>
+            <th>บริษัท</th>
+            <th>วันที่เริ่มต้น</th>
+            <th>วันที่สิ้นสุด</th>
+            <th>สถานะ</th>
+            <th>จำนวนสิทธิ์</th>
+            <th class="rounded-tr-lg">ตั้งค่า</th>
+          </tr>
+        </thead>
+        <tbody id="promoTable" class="text-center"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-sm mt-10">
+    <div class="max-w-6xl mx-auto px-6 py-4 grid grid-cols-1 md:grid-cols-4 gap-4 text-center md:text-left">
+      <div>
+        <p class="font-bold">1StopInsurance</p>
+        <p>วันสต๊อปอินชัวรันส์</p>
+      </div>
+      <div>
+        <p>123 ถนน... แขวง...</p>
+        <p>เขต... กรุงเทพฯ 10220</p>
+      </div>
+      <div>
+        <p>โทร xxx-xxx-xxxx</p>
+        <p>อีเมล xxx@bumail.net</p>
+      </div>
+      <div>
+        <a href="#" class="hover:underline">สนใจเป็นตัวแทนจำหน่ายประกัน คลิก</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ตัวอย่างข้อมูล
+    const promotions = [
+      {name:"ลด 10% สำหรับลูกค้าเก่า",type:"รถยนต์",company:"วิริยะประกันภัย",start:"2025-06-08",end:"2025-07-08",status:"เปิดใช้งาน",quota:325},
+      {name:"ผ่อน 0% นานสูงสุด 10 เดือน",type:"สุขภาพ",company:"ธนชาตประกันภัย",start:"2025-05-08",end:"2025-06-08",status:"ปิดใช้งาน",quota:0}
+    ];
+
+    function renderPromotions(){
+      const tbody=document.getElementById("promoTable");
+      tbody.innerHTML="";
+      promotions.forEach((p,i)=>{
+        const statusColor = p.status==="เปิดใช้งาน" ? "text-green-600" : "text-red-500";
+        tbody.innerHTML += `
+          <tr class="hover:bg-blue-50">
+            <td class="text-left px-4 py-2">${p.name}</td>
+            <td>${p.type}</td>
+            <td>${p.company}</td>
+            <td>${formatDate(p.start)}</td>
+            <td>${formatDate(p.end)}</td>
+            <td class="${statusColor}">${p.status}</td>
+            <td>${p.quota}</td>
+            <td>
+              <button class="text-blue-600" onclick="editPromo(${i})">✏️</button>
+              <button class="text-red-600 ml-2" onclick="deletePromo(${i})">🗑️</button>
+            </td>
+          </tr>`;
+      });
+    }
+    renderPromotions();
+
+    function formatDate(date){
+      const d=new Date(date);
+      return `${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`;
+    }
+
+    function editPromo(i){
+      const p=promotions[i];
+      const query=new URLSearchParams(p).toString();
+      window.location.href="promotion-form.html?action=edit&"+query;
+    }
+
+    function deletePromo(i){
+      if(confirm("ต้องการลบโปรโมชั่นนี้หรือไม่?")){
+        promotions.splice(i,1);
+        renderPromotions();
+      }
+    }
+  </script>
+</body>
+</html>

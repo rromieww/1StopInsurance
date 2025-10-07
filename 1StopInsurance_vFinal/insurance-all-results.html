@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แผนประกันทั้งหมด | 1StopInsurance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-blue-100 font-sans flex flex-col min-h-screen">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow-md py-4 px-8 flex justify-between items-center">
+    <a href="home-user.html" class="flex items-center space-x-2">
+      <img src="fotos/Logo.png" alt="logo" class="h-10">
+      <span class="text-xl font-bold text-blue-900">1StopInsurance</span>
+    </a>
+    <nav class="hidden md:flex space-x-6 text-gray-700 font-medium">
+      <a href="index.html" class="hover:text-blue-700">หน้าแรก</a>
+      <a href="car-insurance.html" class="hover:text-blue-700">ประกันรถยนต์</a>
+      <a href="#" class="hover:text-blue-700">ประกันสุขภาพ</a>
+      <a href="#" class="hover:text-blue-700">เกี่ยวกับเรา</a>
+      <a href="#" class="hover:text-blue-700">ติดต่อเรา</a>
+    </nav>
+    <div class="flex items-center space-x-4">
+      <img src="fotos/bell.png" alt="bell" class="h-5 w-5">
+      <button onclick="window.location.href='login.html'" 
+        class="text-sm text-gray-600 border border-gray-300 px-4 py-1 rounded-full hover:bg-gray-100">
+        ออกจากระบบ
+      </button>
+    </div>
+  </header>
+
+  <!-- Content -->
+  <main class="flex-grow max-w-6xl mx-auto py-10 px-4">
+    <h1 class="text-2xl font-bold text-blue-900 text-center mb-8">แผนประกันที่แนะนำ</h1>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 justify-items-center">
+      <!-- Card 1 -->
+      <div class="bg-white rounded-xl shadow-md p-6 w-72 text-center border border-gray-200">
+        <img src="fotos\Insur5.png" alt="viriya" class="h-12 mx-auto mb-3">
+        <h3 class="font-bold text-gray-800">วิริยะประกันภัย</h3>
+        <p class="text-sm text-gray-600 mb-2">ชั้น 1 ซ่อมอู่</p>
+        <hr class="my-3">
+        <p class="text-sm text-gray-700 mb-2">ผ่อน 0% 10 เดือน</p>
+        <div class="flex justify-center space-x-3 text-sm text-green-600 mb-3">
+          <span>✔️ น้ำท่วม</span>
+          <span>✔️ ไฟไหม้</span>
+          <span>✔️ สุขภาพ</span>
+        </div>
+        <div class="text-gray-700 text-sm mb-2">ทุนประกันภัย: <span class="font-bold">500,500 บาท</span></div>
+        <div class="text-gray-700 text-sm mb-4">เบี้ยประกัน/ปี: <span class="font-bold">19,500 บาท</span></div>
+        <button onclick="window.location.href='insurance-details.html'" class="w-full bg-blue-700 hover:bg-blue-800 text-white rounded-md py-2 mt-2 font-semibold">สนใจแผนนี้</button>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-white rounded-xl shadow-md p-6 w-72 text-center border border-gray-200">
+        <img src="fotos\Insur2.png" alt="muangthai" class="h-12 mx-auto mb-3">
+        <h3 class="font-bold text-gray-800">เมืองไทยประกันภัย</h3>
+        <p class="text-sm text-gray-600 mb-2">ชั้น 2 ซ่อมห้าง</p>
+        <hr class="my-3">
+        <p class="text-sm text-gray-700 mb-2">ผ่อน 0% 10 เดือน</p>
+        <div class="flex justify-center space-x-3 text-sm text-green-600 mb-3">
+          <span>✔️ น้ำท่วม</span>
+          <span>✔️ ไฟไหม้</span>
+          <span>✔️ สุขภาพ</span>
+        </div>
+        <div class="text-gray-700 text-sm mb-2">ทุนประกันภัย: <span class="font-bold">500,500 บาท</span></div>
+        <div class="text-gray-700 text-sm mb-4">เบี้ยประกัน/ปี: <span class="font-bold">19,500 บาท</span></div>
+        <button onclick="window.location.href='insurance-details.html'" class="w-full bg-blue-700 hover:bg-blue-800 text-white rounded-md py-2 mt-2 font-semibold">สนใจแผนนี้</button>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-white rounded-xl shadow-md p-6 w-72 text-center border border-gray-200">
+        <img src="fotos\Insur6.png" alt="bangkok" class="h-12 mx-auto mb-3">
+        <h3 class="font-bold text-gray-800">กรุงเทพประกันภัย</h3>
+        <p class="text-sm text-gray-600 mb-2">ชั้น 3 ซ่อมอู่</p>
+        <hr class="my-3">
+        <p class="text-sm text-gray-700 mb-2">ผ่อน 0% 10 เดือน</p>
+        <div class="flex justify-center space-x-3 text-sm text-green-600 mb-3">
+          <span>✔️ น้ำท่วม</span>
+          <span>✔️ ไฟไหม้</span>
+          <span>✔️ สุขภาพ</span>
+        </div>
+        <div class="text-gray-700 text-sm mb-2">ทุนประกันภัย: <span class="font-bold">500,500 บาท</span></div>
+        <div class="text-gray-700 text-sm mb-4">เบี้ยประกัน/ปี: <span class="font-bold">19,500 บาท</span></div>
+        <button onclick="window.location.href='insurance-details.html'" class="w-full bg-blue-700 hover:bg-blue-800 text-white rounded-md py-2 mt-2 font-semibold">สนใจแผนนี้</button>
+      </div>
+    </div>
+
+    <!-- Button -->
+    <div class="text-center mt-10">
+      <button onclick="window.location.href='questionnaire.html'" 
+        class="bg-blue-700 hover:bg-blue-800 text-white rounded-full px-6 py-3 font-semibold">
+        ทำแบบสอบถามเพิ่มเติม
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-sm mt-10">
+    <div class="max-w-6xl mx-auto px-6 py-6 grid grid-cols-1 md:grid-cols-4 gap-6 text-center md:text-left">
+      <div>
+        <p class="font-bold">1StopInsurance</p>
+        <p>วันสต๊อปอินชัวรันส์</p>
+      </div>
+      <div>
+        <p>123 ถนน... แขวง...</p>
+        <p>เขต... กรุงเทพฯ 10220</p>
+      </div>
+      <div>
+        <p>โทร xxx-xxx-xxxx</p>
+        <p>อีเมล xxx@bumail.net</p>
+      </div>
+      <div>
+        <a href="#" class="hover:underline">สนใจเป็นตัวแทนจำหน่ายประกัน คลิก</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เพิ่ม / แก้ไขประกัน | 1StopInsurance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>html,body{margin:0;height:100%;background:#f0f6ff;}</style>
+</head>
+
+<body class="font-sans flex flex-col min-h-screen text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow flex justify-between items-center px-10 py-4 sticky top-0 z-20">
+    <a href="manage-insurance.html" class="flex items-center space-x-2">
+      <img src="fotos/Logo.png" class="h-10">
+      <span class="text-xl font-bold text-[#1d4ed8]">1StopInsurance</span>
+    </a>
+    <div class="border border-[#1d4ed8] px-4 py-1 rounded-full text-[#1d4ed8] font-semibold">Admin</div>
+  </header>
+
+  <main class="flex-grow max-w-3xl mx-auto bg-white shadow rounded-xl mt-10 p-8">
+    <h1 class="text-center text-2xl font-bold text-blue-900 mb-6" id="formTitle">เพิ่มประกันใหม่</h1>
+
+    <form id="insuranceForm" class="space-y-4">
+      <div>
+        <label class="block font-medium mb-1">บริษัทประกัน</label>
+        <input id="company" type="text" class="w-full border border-gray-300 rounded-md p-2">
+      </div>
+
+      <div>
+        <label class="block font-medium mb-1">ประเภทประกัน</label>
+        <select id="type" class="w-full border border-gray-300 rounded-md p-2">
+          <option value="รถยนต์">รถยนต์</option>
+          <option value="สุขภาพ">สุขภาพ</option>
+          <option value="ชีวิต">ชีวิต</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-medium mb-1">ชั้นประกัน</label>
+        <select id="level" class="w-full border border-gray-300 rounded-md p-2">
+          <option value="ชั้น 1">ชั้น 1</option>
+          <option value="ชั้น 2+">ชั้น 2+</option>
+          <option value="ชั้น 3">ชั้น 3</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="block font-medium mb-1">เบี้ยประกัน (บาท)</label>
+        <input id="price" type="number" class="w-full border border-gray-300 rounded-md p-2">
+      </div>
+
+      <div>
+        <label class="block font-medium mb-1">สถานะ</label>
+        <select id="status" class="w-full border border-gray-300 rounded-md p-2">
+          <option value="ใช้งาน">ใช้งาน</option>
+          <option value="หมดอายุ">หมดอายุ</option>
+        </select>
+      </div>
+
+      <div class="flex justify-between mt-6">
+        <a href="manage-insurance.html" class="text-red-600 hover:underline">← ย้อนกลับ</a>
+        <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800">บันทึก</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-sm mt-6">
+    <div class="max-w-6xl mx-auto px-6 py-4 grid grid-cols-1 md:grid-cols-4 gap-4 text-center md:text-left">
+      <div>
+        <p class="font-bold">1StopInsurance</p>
+        <p>วันสต๊อปอินชัวรันส์</p>
+      </div>
+      <div>
+        <p>123 ถนน... แขวง...</p>
+        <p>เขต... กรุงเทพฯ 10220</p>
+      </div>
+      <div>
+        <p>โทร xxx-xxx-xxxx</p>
+        <p>อีเมล xxx@bumail.net</p>
+      </div>
+      <div>
+        <a href="#" class="hover:underline">สนใจเป็นตัวแทนจำหน่ายประกัน คลิก</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const action = params.get("action");
+
+    if(action==="edit"){
+      document.getElementById("formTitle").innerText="แก้ไขข้อมูลประกัน";
+      document.getElementById("company").value=params.get("company")||"";
+      document.getElementById("type").value=params.get("type")||"รถยนต์";
+      document.getElementById("level").value=params.get("level")||"ชั้น 1";
+      document.getElementById("price").value=params.get("price")||"";
+      document.getElementById("status").value=params.get("status")||"ใช้งาน";
+    }
+
+    document.getElementById("insuranceForm").addEventListener("submit",(e)=>{
+      e.preventDefault();
+      alert("บันทึกข้อมูลสำเร็จ!");
+      window.location.href="manage-insurance.html";
+    });
+  </script>
+</body>
+</html>
